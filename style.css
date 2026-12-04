@@ -62,3 +62,32 @@ input[type=radio],input[type=file]{width:auto}input[type=range]{padding:0;border
 #ws h2{margin-bottom:.3em}#pv,#sh,#ps{width:100%;max-width:620px;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block;margin:10px 0}#pv{touch-action:none;cursor:crosshair}.acts{margin-left:auto;display:flex;align-items:center;gap:8px}.acts select{width:auto;padding:.2em .4em}.flist li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50%}
 .ph1{align-items:flex-start!important}.ph1 canvas{width:84px;height:auto;border-radius:6px;border:1px solid var(--line);flex:none}.ph1>div{display:grid;gap:4px;flex:1}.ph1 label{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700}.ph1 label input{flex:1}.cp{display:inline-flex;gap:8px;align-items:center}.cp button,.ph1 button[data-x]{margin:0;border:1px solid var(--line);background:#fff;border-radius:8px;min-width:30px;cursor:pointer;font-weight:700}.ph1 button[data-x]{color:#b42318;justify-self:start;padding:.1em .6em}
 @media(min-width:980px){.hd .toolbtn{display:none}}@media(min-width:1100px){.hd .toolbtn{display:inline-flex}nav a.mobonly{display:none}}
+
+
+
+/* ===== Crop tool: compact layout, nothing overflows, easy scrolling ===== */
+body:has(#ws){font-size:15px}
+body:has(#ws) .hero{padding:18px 0 10px}
+body:has(#ws) .hero h1{font-size:clamp(1.5rem,5.5vw,2.1rem);margin-bottom:.25em}
+body:has(#ws) .hero p{font-size:.92rem;margin:0}
+body:has(#ws) .sec{padding:20px 0}
+.tabs{gap:6px}.tabs button{padding:.25em .8em;font-size:.9rem}
+#tg{gap:10px;margin-top:12px}
+.tc{padding:10px 12px;gap:2px;border-radius:12px}.tc h3{font-size:1rem}.tc p{font-size:.84rem;line-height:1.35}.tc b{font-size:.75rem;margin-top:2px}.tc .bd{font-size:.68rem}
+#ws .wrap>*,#ws .split>*{min-width:0}
+#ws .split{gap:16px}#ws h2{font-size:1.4rem}#ws h3{font-size:1.05rem;margin-bottom:.3em}
+#ws .btn{min-height:38px;padding:.25em 1em;font-size:.9rem}#ws .btn.sm{min-height:34px;font-size:.85rem}
+#ws .upl{padding:10px}#ws .upl p{margin:.3em 0 0;font-size:.88rem}#ws .note{padding:7px 10px;font-size:.85rem}
+/* canvases always fit inside the screen */
+#ws #pv,#ws #sh,#ws #ps{width:auto;height:auto;max-width:100%;max-height:58vh;margin:8px auto 8px 0}
+#ws #pv{touch-action:pan-y pinch-zoom}#ws #pv.draw{touch-action:none}
+#dm{display:none}
+.flist li{flex-wrap:wrap;padding:5px 8px}
+@media(max-width:699px){
+ #tg{grid-template-columns:1fr 1fr;gap:8px}.tc{padding:8px 10px}.tc p{display:none}.tc h3{font-size:.92rem}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.tabs button{flex:none}
+ body:has(#ws) .sec{padding:14px 0}
+ body:has(#ws) main .wrap{width:min(1160px,100% - 20px)}
+ .ph1 canvas{width:64px}
+}
+@media(pointer:coarse){#dm{display:inline-flex}}
