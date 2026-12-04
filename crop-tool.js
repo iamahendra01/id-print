@@ -73,9 +73,11 @@ function pv(){var c=$('#pv'),p=pairs[cur];$('#pvw').hidden=!p;if(!p)return;var s
 [['f','#0a35b8','Front'],['b','#ff7a0a','Back']].forEach(function(a){var r=p[a[0]];if(!r||r.p!=p.pg)return;x.lineWidth=4;x.strokeStyle=a[1];x.strokeRect(r.x*k,r.y*k,r.w*k,r.h*k);x.fillStyle=a[1];x.font='bold 18px sans-serif';x.fillText(a[2],r.x*k+6,r.y*k+22)});
 $('#pgl').textContent='Page '+(p.pg+1)+' / '+p.doc.length;$('#pvn').textContent=p.name}
 function pt(e){var c=$('#pv'),b=c.getBoundingClientRect(),p=pairs[cur],k=c.width/p.doc[p.pg].width;return[(e.clientX-b.left)*c.width/b.width/k,(e.clientY-b.top)*c.height/b.height/k]}
-$('#pv').onpointerdown=function(e){if(cur<0)return;drag={s:pt(e),m:document.querySelector('[name=md]:checked').value};this.setPointerCapture(e.pointerId)};
+$('#pv').onpointerdown=function(e){if(cur<0||(e.pointerType==='touch'&&!this.classList.contains('draw')))return;drag={s:pt(e),m:document.querySelector('[name=md]:checked').value};this.setPointerCapture(e.pointerId)};
 $('#pv').onpointermove=function(e){if(!drag)return;var p=pairs[cur],q=pt(e),s=drag.s,w=Math.abs(q[0]-s[0]),h=tool=='smart'?Math.abs(q[1]-s[1]):w/R;if(w<8)return;p[drag.m]={p:p.pg,x:Math.min(q[0],s[0]),y:tool=='smart'?Math.min(q[1],s[1]):(q[1]<s[1]?s[1]-h:s[1]),w:w,h:h};pv()};
 $('#pv').onpointerup=function(){if(!drag)return;drag=null;var p=pairs[cur];rebuild(p);sheet()};
+$('#pv').onpointercancel=function(){drag=null;pv()};
+$('#dm').onclick=function(){var on=$('#pv').classList.toggle('draw');this.textContent=on?'Crop mode ON (tap to scroll again)':'Tap here to draw crop box'};
 $('#pp').onclick=function(){var p=pairs[cur];if(p){p.pg=(p.pg+p.doc.length-1)%p.doc.length;pv()}};$('#pn').onclick=function(){var p=pairs[cur];if(p){p.pg=(p.pg+1)%p.doc.length;pv()}};
 $('#rd').onclick=function(){var p=pairs[cur];if(!p)return;var n=auto(p);rebuild(p);pv();sheet();say(n)};
 function say(n){$('#st').textContent=n>=2?'Front and back found automatically. Check the preview.':n==1?'Only 1 card found. Choose "Back" and drag on the page to set it.':'Card not found automatically. Choose Front or Back and drag on the page to crop.'}
@@ -101,13 +103,11 @@ L.appendChild(li);thumb(p)});psheet()}
 $('#pup').onchange=function(){var fs=[].slice.call(this.files);this.value='';fs.forEach(function(f){var im=new Image();im.onload=async function(){var p={im:im,z:1,cx:.5,cy:.42,n:Math.max(0,Math.min(6,cap-pused()))};if(!p.n){alert('Sheet is full ('+cap+' photos).');return}await pauto(p);PH.push(p);plist()};im.src=URL.createObjectURL(f)})};
 $('#pcap').onchange=function(){cap=+this.value;PH.forEach(function(p){p.n=Math.max(1,p.n)});while(pused()>cap&&PH.length){var l=PH[PH.length-1];if(l.n>1)l.n--;else PH.pop()}plist()};
 $('#pdl').onclick=function(){dl($('#ps'),'passport-photos-a4-300dpi.png')};$('#ppr').onclick=function(){pr($('#ps'))};
-// ---- init ----
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
-var cs=$('#sh');cs.width=AW;cs.height=AH;var ps=$('#ps');ps.width=AW;ps.height=AH;sheet();psheet();route();
-})();
-
-
 // ---- preview shows only the used rows (download/print still use full A4) ----
 function trim(){var c=$('#sh'),n=Math.max(1,Math.min(5,used()));c.style.aspectRatio=AW+'/'+(2*TOP+n*H+(n-1)*GX);c.style.objectFit='cover';c.style.objectPosition='top'}
 function ptrim(){var d=PS[cap],g=(AH-d[3]*d[1])/(d[3]+1),r=Math.max(1,Math.ceil(pused()/d[2])),c=$('#ps');c.style.aspectRatio=AW+'/'+Math.min(AH,Math.round(g+r*(d[1]+g)));c.style.objectFit='cover';c.style.objectPosition='top'}
 var _sheet=sheet,_psheet=psheet;sheet=function(){_sheet();trim()};psheet=function(){_psheet();ptrim()};
+// ---- init ----
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+var cs=$('#sh');cs.width=AW;cs.height=AH;var ps=$('#ps');ps.width=AW;ps.height=AH;sheet();psheet();route();
+})();
