@@ -105,3 +105,9 @@ $('#pdl').onclick=function(){dl($('#ps'),'passport-photos-a4-300dpi.png')};$('#p
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
 var cs=$('#sh');cs.width=AW;cs.height=AH;var ps=$('#ps');ps.width=AW;ps.height=AH;sheet();psheet();route();
 })();
+
+
+// ---- preview shows only the used rows (download/print still use full A4) ----
+function trim(){var c=$('#sh'),n=Math.max(1,Math.min(5,used()));c.style.aspectRatio=AW+'/'+(2*TOP+n*H+(n-1)*GX);c.style.objectFit='cover';c.style.objectPosition='top'}
+function ptrim(){var d=PS[cap],g=(AH-d[3]*d[1])/(d[3]+1),r=Math.max(1,Math.ceil(pused()/d[2])),c=$('#ps');c.style.aspectRatio=AW+'/'+Math.min(AH,Math.round(g+r*(d[1]+g)));c.style.objectFit='cover';c.style.objectPosition='top'}
+var _sheet=sheet,_psheet=psheet;sheet=function(){_sheet();trim()};psheet=function(){_psheet();ptrim()};
